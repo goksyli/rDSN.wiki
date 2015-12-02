@@ -82,4 +82,6 @@ After a brief introduction of involved scripts, we just go to source code root d
 
 If you don't want put `sudo` before a command whenever you use a `docker` command. Just add your username to the group `docker`.
 
+## Building counter Docker Image and running it.
+### step 1 
 

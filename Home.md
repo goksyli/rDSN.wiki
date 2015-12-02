@@ -83,5 +83,51 @@ After a brief introduction of involved scripts, we just go to source code root d
 If you don't want put `sudo` before a command whenever you use a `docker` command. Just add your username to the group `docker`.
 
 ## Building counter Docker Image and running it.
-### step 1 
+### step 1 Building a single Node Counter Service
 
+Please just follow previous tutorial to build a binary of `counter`.
+```sh
+~/projects/rdsn/tutorial/counter$ mkdir build
+~/projects/rdsn/tutorial/counter$ cd build
+~/projects/rdsn/tutorial/counter/build$ cmake ..
+~/projects/rdsn/tutorial/counter/build$ make -j
+```
+To build a Docker image of `counter`. Just run:
+```sh
+~/projects/rdsn/tutorial/counter/build$ make docker
+[100%] Built target counter
+Sending build context to Docker daemon 1.178 MB
+Step 1 : FROM rdsn-dev
+ ---> e66e5fd24995
+Step 2 : COPY counter /home/rdsn/
+ ---> Using cache
+ ---> 8d76086f7357
+Step 3 : COPY config.ini /home/rdsn/
+ ---> Using cache
+ ---> 8c6722a122fc
+Step 4 : ENV LD_LIBRARY_PATH /home/rdsn/lib
+ ---> Using cache
+ ---> 9cd22107ba00
+Step 5 : CMD /home/rdsn/counter /home/rdsn/config.ini
+ ---> Using cache
+ ---> d76283eae1c4
+Successfully built d76283eae1c4
+[100%] Built target docker
+~/projects/rdsn/tutorial/counter/build$
+```
+Then, we got our own Docker image named `counter-image` with `counter` in it. We can see it with command:
+```sh
+~/projects/rdsn/tutorial/counter/build$ docker images
+REPOSITORY                             TAG                  IMAGE ID            CREATED             VIRTUAL SIZE
+counter-image                          latest               d76283eae1c4        About an hour ago   1.029 GB
+~/projects/rdsn/tutorial/counter/build$
+``` 
+Let's run our Docker image
+```sh
+ID=$(docker run --name counter-service --rm -d counter-image)
+```
+Then, we start a `Docker Container` named `counter-service` running as daemon. If you want to see the output of it, just run:
+```sh
+docker attach $ID
+```
+So, you can see the output in the terminal.

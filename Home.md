@@ -85,7 +85,7 @@ If you don't want put `sudo` before a command whenever you use a `docker` comman
 ## Building counter Docker Image and running it.
 ### step 1 Building a single Node Counter Service
 
-Please just follow previous tutorial to build a binary of `counter`.
+Please just follow [previous tutorial][link1] to build a binary of `counter`.
 ```sh
 ~/projects/rdsn/tutorial/counter$ mkdir build
 ~/projects/rdsn/tutorial/counter$ cd build
@@ -131,3 +131,5 @@ Then, we start a `Docker Container` named `counter-service` running as daemon. I
 docker attach $ID
 ```
 So, you can see the output in the terminal.
+
+[link1]: https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service

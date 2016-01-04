@@ -5,7 +5,7 @@ As follows, the deployment consists of two major phases:
  - Publish -- prepare necessary binary and configuration files of the deployment unit.
  - Deployment -- the actual phase of deployment including deployment and undeployment.
 
-orthogonally, the deployment can be applied in three deployment environment:
+Orthogonally, the deployment can be applied in three deployment environments:
  
 - Pure Linux
 - Pure Docker over Linux

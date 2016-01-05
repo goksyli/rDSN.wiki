@@ -1,6 +1,6 @@
 Actually there is a complete user-guild for creating a kubernetes cluster at [github/kubernetes](https://github.com/kubernetes/kubernetes).
 
-However, it is organized in a bad and unclear manner, which makes it difficult for beginner to find out where to start up.
+However, it is organized in a bad and unclear manner, which makes it difficult for beginners to find out where to start up.
 
 Don't worry. I abstract it here.
 

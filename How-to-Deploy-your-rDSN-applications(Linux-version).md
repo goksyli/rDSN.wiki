@@ -14,7 +14,7 @@ Orthogonally, the deployment can be applied in three deployment environments:
 This tutorial is organized as such: 
  
 - Section 1 for [Pure Linux](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version)#1-deployment-on-linux)
-- Section 2 for Docker
+- Section 2 for [Docker](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version)#2-deployment-on-docker)
 - Section 3 for [Kubernetes](https://github.com/goksyli/rDSN/wiki/How-to-Deploy-your-rDSN-applications(Linux-version)#3-deployment-on-kubernetes)
 
 And in each section, it is organized according to the two major phases--`Publish` and `Deployment`.

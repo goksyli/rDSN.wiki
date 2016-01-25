@@ -63,21 +63,12 @@ ENV HOME /home/rdsn
 ```
 `Dockerfile` is like a script showing how to building a Docker Image. As Docker image is a layered filesystem, it can be built upon some famous image like `Ubuntu`. In our case, we use `Ubuntu:14.04` which is a Docker Image you can find on `Docker Hub`.
 
-In the `Dockerfile`, we install necessary package and add environment for a  newly-added user `rdsn`. Finally, we run a script `rdsn-build.sh` to build and install `rDSN` from source code.
+In the `Dockerfile`, we simply add rdsn-release.tar.gz and other necessary binary files that built before to the Docker Image.
 
-Here is the `rdsn_build.sh`
+- rdsn-release.tar.gz is the contents of `${TOPDIR}/install` where `rDSN` is installed and there are three directories: `include`, `bin` and `lib`
+- MonitorPack.tar.gz is the contents of [GitHub Repo][link2] of `rDSN.Python`
 
-```sh
-#!/bin/bash
-set -e
-git clone https://github.com/Microsoft/rDSN.git 
-cd rDSN 
-mkdir mybuilddir 
-cd mybuilddir 
-cmake .. -DCMAKE_INSTALL_PREFIX=/home/rdsn 
-make -j $(grep -c ^processor /proc/cpuinfo) 
-make install
-```
+
 In the script, we just follow the build commands from installation tutorial. For the record, we install `/home/rdsn` in the Docker image.
 
 After a brief introduction of involved scripts, we just go to source code root directory and run command below:
@@ -137,3 +128,4 @@ docker attach $ID
 So, you can see the output in the terminal.
 
 [link1]: https://github.com/Microsoft/rDSN/wiki/Tutorial:-Build-A-Single-Node-Counter-Service
+[link2]: https://github.com/rDSN-Projects/rDSN.Python

@@ -73,7 +73,7 @@ In the script, we just follow the build commands from installation tutorial. For
 
 After a brief introduction of involved scripts, we just go to source code root directory and run command below:
 
-`sudo docker build -t rdsn-dev deploy/docker`
+`deploy/docker/build-image.sh`
 
 If you don't want put `sudo` before a command whenever you use a `docker` command. Just add your username to the group `docker`.
 

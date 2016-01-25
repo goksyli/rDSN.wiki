@@ -52,7 +52,7 @@ The subcommand are divided into two groups:
   - **deploy** transfer the directory as a whole to the target remote machine according to machine list files
   - **start**  start the `start.sh` on the remote machine, which start your binary in self-contained manners.
  - 2) undeployment
-  - **stop** stop the application on the remote machine.
+  - **stop** stop the application using scripts `stop.sh` on the remote machine.
   - **clean** clean the files transferred before.
 
 ### 2 Deployment on Docker ###

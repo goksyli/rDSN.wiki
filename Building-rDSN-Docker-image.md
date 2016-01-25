@@ -42,20 +42,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 		libboost-all-dev \
 		ca-certificates \
         grep \
+        python2.7 \
+        python-pip \
+        gdb        \
+        p7zip-full \
 	&& rm -rf /var/lib/apt/lists/*
-
-RUN useradd -d /home/rdsn -s /bin/bash rdsn
-RUN mkdir /home/rdsn 
-COPY bash_profile /home/rdsn/.bash_profile
-COPY bashrc /home/rdsn/.bashrc
+RUN useradd -d /home/rdsn -s /bin/bash rdsn \
+    && mkdir /home/rdsn 
+COPY script/bash_profile /home/rdsn/.bash_profile
+COPY script/bashrc /home/rdsn/.bashrc
 RUN chown -R rdsn:rdsn /home/rdsn
-COPY rdsn_build.sh /usr/local/bin/
-RUN chmod a+x /usr/local/bin/rdsn_build.sh
 
-USER rdsn
+ADD rdsn-release.tar.gz /home/rdsn/
+ADD MonitorPack.tar.gz /home/rdsn/
 WORKDIR /home/rdsn
+RUN python setup.py install \
+    && pip install -r apps/rDSN.monitor/requirement.txt
+
 ENV HOME /home/rdsn
-RUN rdsn_build.sh
 ```
 `Dockerfile` is like a script showing how to building a Docker Image. As Docker image is a layered filesystem, it can be built upon some famous image like `Ubuntu`. In our case, we use `Ubuntu:14.04` which is a Docker Image you can find on `Docker Hub`.
 

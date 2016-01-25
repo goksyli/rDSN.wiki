@@ -75,7 +75,11 @@ the same as `Section 2.1`
 #### 3.2 Deployment ####
 After Setting up a `Kubernetes Cluster` and put the `kubectl` in the `PATH`, just type
 ```
-run.sh k8s_deploy|k8s_undeploy --image <image name>
+run.sh k8s_deploy|k8s_undeploy -s <source directory> -i <instance name> 
 ```
- 
+
+- `source directory`, where subcommand `[re]publish` publish the deployment unit
+- `instance name`, since one deployment unit can be deploy multiple times, resulting in multiple instances to one deployments. We thus need one instance name to distinguish among them 
+
+
 - image is the Docker image name we get in the previous step of `publish_docker`
